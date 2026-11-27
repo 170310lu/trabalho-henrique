@@ -15,7 +15,9 @@ Aplicação de tarefas com API REST MVC em Node.js/Express, Prisma e MySQL/Maria
 ## Preparar o banco e backend
 
 1. Inicie **MySQL** no XAMPP Control Panel. Confira a porta, normalmente `3306`.
-2. Crie o banco pelo phpMyAdmin (`http://localhost/phpmyadmin`) ou rode na aba SQL:
+2. No phpMyAdmin (`http://localhost/phpmyadmin`), abra a aba **SQL** e execute `backend/database/xampp-setup.sql`. O script cria o banco `av1_backend`, as tabelas `users` e `tasks` e o relacionamento.
+
+   Alternativamente, crie somente o banco pela aba SQL:
 
    ```sql
    CREATE DATABASE av1_backend CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -27,7 +29,7 @@ Aplicação de tarefas com API REST MVC em Node.js/Express, Prisma e MySQL/Maria
 6. Rode `npm run db:generate` e `npm run db:push` para gerar Prisma Client e criar/atualizar as tabelas.
 7. Inicie com `npm run dev`. A API ficará em `http://localhost:3000`.
 
-O banco precisa existir antes de executar `db:push`. Para explorar seus dados, use phpMyAdmin ou `npm run db:studio` dentro de `backend/`. Codifique caracteres especiais da senha na `DATABASE_URL` (por exemplo, `@` vira `%40`).
+O banco precisa existir antes de executar `db:push`. O arquivo `backend/database/xampp-setup.sql` pode criar o banco e as tabelas pelo phpMyAdmin; alternativamente, crie o banco vazio e deixe `npm run db:push` gerar as tabelas pelo Prisma. Para explorar seus dados, use phpMyAdmin ou `npm run db:studio` dentro de `backend/`. Codifique caracteres especiais da senha na `DATABASE_URL` (por exemplo, `@` vira `%40`).
 
 ## Executar frontend
 
