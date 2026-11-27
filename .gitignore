@@ -1,0 +1,6 @@
+node_modules/
+.env
+coverage/
+storage/
+frontend/dist/
+npm-debug.log*
